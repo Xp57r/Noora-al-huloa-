@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لنور ✨ 2027</title>
+<meta name="claude:search" content="صفحة تهنئة برأس السنة 2027 لنور: رمز دخول، ألعاب نارية، عداد أيام، رسالة، قلب من النجوم وموسيقى.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0708;color:#f6e7cd;font-family:Amiri,serif;text-align:center;overflow-x:hidden;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+h1,h2,.r{font-family:'Aref Ruqaa',Amiri,serif}
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;gap:14px}
+h2{font-size:34px}
+small{font-size:16px;opacity:.65}
+#main{display:none;position:relative}
+#dots{direction:ltr;display:flex;gap:9px;margin:10px}
+#dots span{width:22px;height:34px;border-bottom:2px solid #b8894a;font:22px serif}
+#pad{direction:ltr;display:grid;grid-template-columns:repeat(3,68px);gap:13px}
+button{background:#ffffff0f;border:1px solid #ffffff12;color:inherit;border-radius:50%;width:68px;height:68px;font-size:24px;cursor:pointer}
+.bad{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
+h1{font-size:clamp(46px,14vw,80px);direction:ltr;color:#f3d59b;text-shadow:0 0 24px #d9a44e88}
+#clock{width:220px;height:220px;border-radius:50%;border:2px solid #c99a52;box-shadow:0 0 40px #c99a5255;display:flex;flex-direction:column;justify-content:center}
+#days{font-size:64px}
+#hms{display:flex;gap:12px}
+#hms div{width:78px;padding:10px;border-radius:40px;background:#3a241c99;font-size:22px}
+#letter{max-width:420px;padding:28px 22px;border-radius:22px;background:#2a1a17cc;border:1px solid #c99a5240;font-size:20px;line-height:2.1}
+#letter p{margin-bottom:14px}
+svg{width:min(340px,92vw);overflow:visible;direction:ltr}
+.s{fill:#a98c66;font-size:24px;cursor:pointer}
+.s.next{fill:#fff;font-size:36px;animation:tw 1s infinite alternate}
+.s.on{fill:#ffd486}
+@keyframes tw{to{opacity:.4}}
+#line{fill:none;stroke:#e0ae60;stroke-width:2}
+#line.full{fill:#8a2f3555}
+#say{font-size:22px;min-height:76px}
+#moon{width:220px;height:220px;border-radius:50%;border:24px solid #b8863f;background:radial-gradient(circle at 38% 35%,#eee6d2,#8d826c 70%,#4d463a);box-shadow:0 0 50px #c99a5266}
+.spin{animation:sp 12s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<section id="gate">
+<h2>اكتبي الرمز</h2><small>اليوم اللي بدينا بيه</small>
+<div id="dots"></div><div id="pad"></div>
+</section>
+<main id="main">
+<section><h1>01 Jan 2027</h1><h2>كل عام وانتِ بخير يا نور</h2><small>انزلي جوّه ↓</small></section>
+<section><h2>بدايتنا</h2><small>سوا من 12-8-2025</small>
+<div id="clock"><b id="days"></b><span>يوم</span></div>
+<div id="hms"><div><b id="h"></b><br>ساعة</div><div><b id="m"></b><br>دقيقة</div><div><b id="s"></b><br>ثانية</div></div>
+</section>
+<section><h2>رسالتي إلج</h2>
+<div id="letter">
+<p class="r">نور، حبيبتي وضوة أيامي</p>
+<p>كل عام وانتِ أحلى شي صار بحياتي. من يوم ١٢ آب وآني أحس الدنيا صارت غير، وصار عندي سبب أبتسم بلا سبب.</p>
+<p>أتمنى هاي السنة تكون خفيفة على گلبج، مليانة فرح وراحة، وكل شي تتمنينه يوصلج.</p>
+<p>وإذا يوم تعبتي أو ضاگت بيج، تذكري أكو واحد يحبج ويريدج بخير قبل نفسه.</p>
+<p>أريد كل راس سنة يجي وآني وياج، نعد الأيام سوا وما نشبع.</p>
+<p class="r">أحبج.. حسين ♥</p>
+</div></section>
+<section><h2>تدرين؟</h2><small>دوسي على النجمة اللي تلمع</small>
+<svg viewBox="0 0 300 260" id="sky"><polyline id="line"/></svg>
+<div id="say" class="r"></div></section>
+<section><h2>لحن إلج</h2><div id="moon"></div><div class="r" style="font-size:26px">نورج يكفيني</div><button id="play" aria-label="تشغيل">▶</button></section>
+</main>
+<script>
+const CODE='2025812', START=new Date(2025,7,12);
+const SONG=''; // حط هنا اسم ملف أغنيتكم مثل 'song.mp3' وخليه يم الصفحة
+const $=id=>document.getElementById(id);
+let typed='';
+const dots=()=>$('dots').innerHTML=[...CODE].map((_,i)=>`<span>${typed[i]||''}</span>`).join('');
+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{
+ const b=document.createElement('button');b.textContent=k;
+ if(k==='')b.style.visibility='hidden';
+ b.onclick=()=>{
+  if(k==='⌫')typed=typed.slice(0,-1);else if(typed.length<CODE.length)typed+=k;
+  dots();
+  if(typed.length<CODE.length)return;
+  if(typed===CODE){$('gate').style.display='none';$('main').style.display='block';scrollTo(0,0);music(true);for(let i=0;i<6;i++)setTimeout(()=>boom(),i*450)}
+  else{$('dots').className='bad';setTimeout(()=>{typed='';$('dots').className='';dots()},500)}
+ };
+ $('pad').append(b);
+});
+dots();
+function tick(){let t=Math.max(0,Date.now()-START)/1000|0;$('days').textContent=t/86400|0;$('h').textContent=t/3600%24|0;$('m').textContent=t/60%60|0;$('s').textContent=t%60}
+tick();setInterval(tick,1000);
+
+const pts=[[150,70],[190,30],[245,30],[280,75],[265,135],[210,190],[150,240],[90,190],[35,135],[20,75],[55,30],[110,30]];
+const words=['أول ما عرفتج تغير كلشي','ضحكتج تسوى الدنيا','صوتج راحتي','حتى زعلج حلو','أشتاقلج وانتِ يمي','عيونج مكاني المفضل','وياج أحس بالأمان','انتِ دعوتي','ما أبدلج بأحد','كل يوم أحبج أكثر','وراح أبقى وياج','انتِ گلبي يا نور ♥'];
+let n=0;
+const stars=pts.map(([x,y],i)=>{
+ const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+ t.textContent='✦';t.setAttribute('x',x);t.setAttribute('y',y+9);t.setAttribute('text-anchor','middle');t.setAttribute('class','s'+(i?'':' next'));
+ t.onclick=()=>{
+  if(i<n){$('say').textContent=words[i];return}
+  if(i!==n)return;
+  t.setAttribute('class','s on');$('say').textContent=words[i];n++;boom(innerWidth/2,innerHeight*.45,25);
+  const p=pts.slice(0,n);if(n===pts.length){p.push(pts[0]);$('line').setAttribute('class','full');boom();boom()}else stars[n].setAttribute('class','s next');
+  $('line').setAttribute('points',p.join(' '));
+ };
+ $('sky').append(t);return t;
+});
+
+let ac,timer,on=false;const au=SONG?new Audio(SONG):null;if(au)au.loop=true;
+function note(f,t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.5)}
+function music(v){
+ on=v;$('play').textContent=v?'❚❚':'▶';$('moon').className=v?'spin':'';
+ if(au){v?au.play().catch(()=>{}):au.pause();return}
+ clearInterval(timer);
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ if(!v){ac.suspend();return}
+ ac.resume();let i=0;const mel=[440,523,659,587,523,494,440,330,349,440,523,494,440,415,440,0];
+ const step=()=>{const f=mel[i++%mel.length];if(f){note(f,ac.currentTime);if(i%4===1)note(f/4,ac.currentTime)}};
+ step();timer=setInterval(step,520);
+}
+$('play').onclick=()=>music(!on);
+
+const c=$('c'),x=c.getContext('2d');let W,H,P=[];
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();onresize=size;
+const bg=Array.from({length:170},()=>[Math.random(),Math.random(),Math.random()*1.5,Math.random()*6]);
+function boom(a=W*(.2+Math.random()*.6),b=H*(.15+Math.random()*.4),k=80){const col=['#ffd486','#fff3dc','#ff8f8f'][Math.random()*3|0];for(let i=0;i<k;i++){const r=Math.random()*6.28,v=1+Math.random()*3.5;P.push({x:a,y:b,u:Math.cos(r)*v,v:Math.sin(r)*v,l:1,col})}}
+function draw(t){
+ x.clearRect(0,0,W,H);
+ const g=x.createRadialGradient(W/2,H*.65,0,W/2,H*.65,W*.6);g.addColorStop(0,'#b07c3855');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#fff1d6';bg.forEach(s=>{x.globalAlpha=.3+.5*Math.abs(Math.sin(t/900+s[3]));x.fillRect(s[0]*W,s[1]*H,s[2],s[2])});
+ P=P.filter(p=>p.l>0);
+ P.forEach(p=>{p.x+=p.u;p.y+=p.v;p.v+=.03;p.u*=.98;p.l-=.013;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.fillRect(p.x,p.y,2.5,2.5)});
+ x.globalAlpha=1;requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+setInterval(()=>{if($('main').style.display==='block'&&scrollY<innerHeight)boom()},1800);
+</script>
+</body>
+</html>
